@@ -34,7 +34,10 @@ const RULES: &[ReplacementRule] = &[
             (".json(", ".model_dump_json("),
             (".parse_obj(", ".model_validate("),
             (".parse_raw(", ".model_validate_json("),
-            ("from pydantic import BaseSettings", "from pydantic_settings import BaseSettings"),
+            (
+                "from pydantic import BaseSettings",
+                "from pydantic_settings import BaseSettings",
+            ),
         ],
     },
     ReplacementRule {

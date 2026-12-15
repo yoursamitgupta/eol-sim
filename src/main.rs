@@ -151,8 +151,9 @@ fn run() -> Result<ExitCode> {
             let sim = simulate_upgrades(&path, &matches, &test_cmd, enable_codemods)?;
 
             if let Some(patch_path) = output_patch {
-                fs::write(&patch_path, &sim.unified_diff)
-                    .with_context(|| format!("failed to write patch to {}", patch_path.display()))?;
+                fs::write(&patch_path, &sim.unified_diff).with_context(|| {
+                    format!("failed to write patch to {}", patch_path.display())
+                })?;
             }
 
             if as_json {
@@ -213,7 +214,10 @@ fn run_demo() -> Result<()> {
     fs::create_dir_all(&base)?;
 
     // Create a realistic legacy Python/Pydantic v1 repository with a self-contained test suite
-    fs::write(base.join("requirements.txt"), "pydantic==1.10.14\nrequests==2.31.0\n")?;
+    fs::write(
+        base.join("requirements.txt"),
+        "pydantic==1.10.14\nrequests==2.31.0\n",
+    )?;
     fs::write(base.join(".python-version"), "3.8.18\n")?;
     fs::write(
         base.join("models.py"),
@@ -234,9 +238,16 @@ fn run_demo() -> Result<()> {
         vec!["add", "."],
         vec!["commit", "-q", "-m", "Initial legacy service"],
     ] {
-        let out = Command::new("git").args(&args).current_dir(&base).output()?;
+        let out = Command::new("git")
+            .args(&args)
+            .current_dir(&base)
+            .output()?;
         if !out.status.success() {
-            anyhow::bail!("git {:?} failed: {}", args, String::from_utf8_lossy(&out.stderr));
+            anyhow::bail!(
+                "git {:?} failed: {}",
+                args,
+                String::from_utf8_lossy(&out.stderr)
+            );
         }
     }
 
@@ -247,7 +258,9 @@ fn run_demo() -> Result<()> {
     print!("{}", format_scan_table(&matches));
     println!();
 
-    println!("[2/3] Running isolated git worktree upgrade simulation (with auto-codemod recovery)...");
+    println!(
+        "[2/3] Running isolated git worktree upgrade simulation (with auto-codemod recovery)..."
+    );
     let test_cmd = vec!["python3".to_string(), "test_models.py".to_string()];
     let sim = simulate_upgrades(&base, &matches, &test_cmd, true)?;
 
@@ -266,7 +279,10 @@ fn run_bench(iterations: usize) -> Result<()> {
         dir.join("package.json"),
         r#"{"dependencies":{"express":"^4.18.2","lodash":"4.17.15","axios":"0.27.2"}}"#,
     )?;
-    fs::write(dir.join("requirements.txt"), "pydantic==1.10.14\nrequests==2.31.0\ndjango==3.2.25\n")?;
+    fs::write(
+        dir.join("requirements.txt"),
+        "pydantic==1.10.14\nrequests==2.31.0\ndjango==3.2.25\n",
+    )?;
     fs::write(dir.join(".nvmrc"), "18.19.0\n")?;
 
     let rules = load_advisories(None)?;

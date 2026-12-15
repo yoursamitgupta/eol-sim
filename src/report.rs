@@ -40,12 +40,22 @@ pub fn format_pr_markdown(matches: &[AdvisoryMatch], sim: &SimulationResult) -> 
     };
 
     let mut md = String::new();
-    md.push_str(&format!("## Automated EOL & Dependency Upgrade Report ({status})\n\n"));
+    md.push_str(&format!(
+        "## Automated EOL & Dependency Upgrade Report ({status})\n\n"
+    ));
     md.push_str(&format!(
         "- **Upgrades applied:** {}\n- **Baseline tests:** {}\n- **Post-upgrade tests:** {}\n",
         sim.upgrades_attempted,
-        if sim.baseline_tests_passed { "PASS" } else { "FAIL" },
-        if sim.post_upgrade_tests_passed { "PASS" } else { "FAIL" }
+        if sim.baseline_tests_passed {
+            "PASS"
+        } else {
+            "FAIL"
+        },
+        if sim.post_upgrade_tests_passed {
+            "PASS"
+        } else {
+            "FAIL"
+        }
     ));
     if let Some(cm_ok) = sim.post_codemod_tests_passed {
         md.push_str(&format!(
@@ -54,7 +64,10 @@ pub fn format_pr_markdown(matches: &[AdvisoryMatch], sim: &SimulationResult) -> 
             sim.codemod_changes.len()
         ));
     }
-    md.push_str(&format!("- **Simulation duration:** {} ms\n\n", sim.duration_ms));
+    md.push_str(&format!(
+        "- **Simulation duration:** {} ms\n\n",
+        sim.duration_ms
+    ));
 
     md.push_str("### Resolved Advisories\n\n");
     md.push_str("| Advisory | Risk | Package | Before | After | Source |\n");
@@ -62,7 +75,12 @@ pub fn format_pr_markdown(matches: &[AdvisoryMatch], sim: &SimulationResult) -> 
     for m in matches {
         md.push_str(&format!(
             "| `{}` | `{:?}` | `{}` | `{}` | `{}` | `{}` |\n",
-            m.advisory_id, m.risk, m.package, m.current_version, m.recommended_version, m.source_file
+            m.advisory_id,
+            m.risk,
+            m.package,
+            m.current_version,
+            m.recommended_version,
+            m.source_file
         ));
     }
 

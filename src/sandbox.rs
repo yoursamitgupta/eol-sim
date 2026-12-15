@@ -75,7 +75,8 @@ pub fn simulate_upgrades(
     }
 
     // Ensure cleanup even on error
-    let result = run_simulation_inside_worktree(&temp_dir, advisories, test_cmd, enable_codemods, started);
+    let result =
+        run_simulation_inside_worktree(&temp_dir, advisories, test_cmd, enable_codemods, started);
 
     let _ = Command::new("git")
         .args(["worktree", "remove", "--force"])
@@ -171,7 +172,12 @@ fn apply_manifest_bumps(wt: &Path, advisories: &[AdvisoryMatch]) -> Result<usize
                     content.clone()
                 }
             }
-            Ecosystem::Runtime if matches!(adv.source_file.as_str(), ".nvmrc" | ".node-version" | ".python-version") => {
+            Ecosystem::Runtime
+                if matches!(
+                    adv.source_file.as_str(),
+                    ".nvmrc" | ".node-version" | ".python-version"
+                ) =>
+            {
                 format!("{}\n", adv.recommended_version)
             }
             Ecosystem::Maven if adv.source_file == "pom.xml" => {

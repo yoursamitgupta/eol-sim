@@ -23,9 +23,7 @@ pub enum BumpKind {
 impl SemVer {
     /// Parses loose version strings such as `^4.17.15`, `~1.2`, `>=3.8.0`, `v18.12.0`, `2.7.18`.
     pub fn parse_loose(raw: &str) -> Option<Self> {
-        let cleaned = raw
-            .trim()
-            .trim_start_matches(|c: char| !c.is_ascii_digit());
+        let cleaned = raw.trim().trim_start_matches(|c: char| !c.is_ascii_digit());
         if cleaned.is_empty() {
             return None;
         }

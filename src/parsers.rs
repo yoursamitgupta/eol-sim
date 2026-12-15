@@ -133,8 +133,8 @@ pub fn scan_repo_dependencies(root: &Path) -> Result<Vec<Dependency>> {
 }
 
 pub fn parse_package_json(path: &Path) -> Result<Vec<Dependency>> {
-    let raw = fs::read_to_string(path)
-        .with_context(|| format!("failed to read {}", path.display()))?;
+    let raw =
+        fs::read_to_string(path).with_context(|| format!("failed to read {}", path.display()))?;
     let val: Value = serde_json::from_str(&raw)?;
     let mut deps = Vec::new();
     for section in ["dependencies", "devDependencies"] {
@@ -155,8 +155,8 @@ pub fn parse_package_json(path: &Path) -> Result<Vec<Dependency>> {
 }
 
 pub fn parse_package_lock(path: &Path) -> Result<Vec<Dependency>> {
-    let raw = fs::read_to_string(path)
-        .with_context(|| format!("failed to read {}", path.display()))?;
+    let raw =
+        fs::read_to_string(path).with_context(|| format!("failed to read {}", path.display()))?;
     let val: Value = serde_json::from_str(&raw)?;
     let mut deps = Vec::new();
 
@@ -202,8 +202,8 @@ pub fn parse_package_lock(path: &Path) -> Result<Vec<Dependency>> {
 }
 
 pub fn parse_requirements_txt(path: &Path) -> Result<Vec<Dependency>> {
-    let raw = fs::read_to_string(path)
-        .with_context(|| format!("failed to read {}", path.display()))?;
+    let raw =
+        fs::read_to_string(path).with_context(|| format!("failed to read {}", path.display()))?;
     let mut deps = Vec::new();
     for line in raw.lines() {
         let trimmed = line.split('#').next().unwrap_or("").trim();
@@ -223,8 +223,8 @@ pub fn parse_requirements_txt(path: &Path) -> Result<Vec<Dependency>> {
 }
 
 pub fn parse_pyproject_toml(path: &Path) -> Result<Vec<Dependency>> {
-    let raw = fs::read_to_string(path)
-        .with_context(|| format!("failed to read {}", path.display()))?;
+    let raw =
+        fs::read_to_string(path).with_context(|| format!("failed to read {}", path.display()))?;
     let mut deps = Vec::new();
     let mut in_deps = false;
     for line in raw.lines() {
@@ -285,8 +285,8 @@ fn split_py_spec(spec: &str) -> Option<(String, String)> {
 }
 
 pub fn parse_pom_xml(path: &Path) -> Result<Vec<Dependency>> {
-    let raw = fs::read_to_string(path)
-        .with_context(|| format!("failed to read {}", path.display()))?;
+    let raw =
+        fs::read_to_string(path).with_context(|| format!("failed to read {}", path.display()))?;
     let mut deps = Vec::new();
     for block in raw.split("<dependency>").skip(1) {
         let end = block.find("</dependency>").unwrap_or(block.len());
@@ -319,8 +319,8 @@ fn extract_xml_tag(chunk: &str, tag: &str) -> Option<String> {
 }
 
 pub fn parse_cargo_lock(path: &Path) -> Result<Vec<Dependency>> {
-    let raw = fs::read_to_string(path)
-        .with_context(|| format!("failed to read {}", path.display()))?;
+    let raw =
+        fs::read_to_string(path).with_context(|| format!("failed to read {}", path.display()))?;
     let mut deps = Vec::new();
     let mut cur_name: Option<String> = None;
     let mut cur_ver: Option<String> = None;
@@ -354,8 +354,8 @@ pub fn parse_cargo_lock(path: &Path) -> Result<Vec<Dependency>> {
 }
 
 pub fn parse_dockerfile(path: &Path) -> Result<Vec<Dependency>> {
-    let raw = fs::read_to_string(path)
-        .with_context(|| format!("failed to read {}", path.display()))?;
+    let raw =
+        fs::read_to_string(path).with_context(|| format!("failed to read {}", path.display()))?;
     let mut deps = Vec::new();
     for line in raw.lines() {
         let t = line.trim();
@@ -363,7 +363,10 @@ pub fn parse_dockerfile(path: &Path) -> Result<Vec<Dependency>> {
             let image = rest.split_whitespace().next().unwrap_or("");
             if let Some((img, tag)) = image.split_once(':') {
                 let base = img.rsplit('/').next().unwrap_or(img).to_ascii_lowercase();
-                if matches!(base.as_str(), "node" | "python" | "openjdk" | "eclipse-temurin") {
+                if matches!(
+                    base.as_str(),
+                    "node" | "python" | "openjdk" | "eclipse-temurin"
+                ) {
                     deps.push(Dependency {
                         ecosystem: Ecosystem::Runtime,
                         name: base,
@@ -394,7 +397,14 @@ fn walk_dir_recursive(dir: &Path, extensions: &[&str], out: &mut Vec<PathBuf>) {
         let name_str = name.to_string_lossy();
         if matches!(
             name_str.as_ref(),
-            ".git" | "node_modules" | "target" | ".venv" | "venv" | "__pycache__" | "dist" | "build"
+            ".git"
+                | "node_modules"
+                | "target"
+                | ".venv"
+                | "venv"
+                | "__pycache__"
+                | "dist"
+                | "build"
         ) {
             continue;
         }

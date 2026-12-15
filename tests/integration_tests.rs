@@ -41,8 +41,16 @@ fn scans_multi_ecosystem_manifests_and_flags_eol_and_cves() {
     let rules = load_advisories(None).unwrap();
     let matches = match_advisories(&deps, &rules);
 
-    assert!(matches.iter().any(|m| m.advisory_id == "EOL-NODE-18" && m.risk == RiskLevel::Eol));
-    assert!(matches.iter().any(|m| m.advisory_id == "CVE-2021-23337" && m.risk == RiskLevel::Critical));
+    assert!(
+        matches
+            .iter()
+            .any(|m| m.advisory_id == "EOL-NODE-18" && m.risk == RiskLevel::Eol)
+    );
+    assert!(
+        matches
+            .iter()
+            .any(|m| m.advisory_id == "CVE-2021-23337" && m.risk == RiskLevel::Critical)
+    );
     assert!(matches.iter().any(|m| m.advisory_id == "EOL-PYDANTIC-1"));
     assert!(matches.iter().any(|m| m.advisory_id == "CVE-2021-44228"));
 }
@@ -58,8 +66,16 @@ fn codemod_engine_rewrites_pydantic_and_jakarta_cleanly() {
     let changes = apply_codemods(dir.path(), &["auto".to_string()], false).unwrap();
     assert_eq!(changes.len(), 2);
     assert!(fs::read_to_string(&py).unwrap().contains(".model_dump()"));
-    assert!(fs::read_to_string(&py).unwrap().contains(".model_validate(raw)"));
-    assert!(fs::read_to_string(&java).unwrap().contains("import jakarta.servlet.http.HttpServlet;"));
+    assert!(
+        fs::read_to_string(&py)
+            .unwrap()
+            .contains(".model_validate(raw)")
+    );
+    assert!(
+        fs::read_to_string(&java)
+            .unwrap()
+            .contains("import jakarta.servlet.http.HttpServlet;")
+    );
 }
 
 #[test]
@@ -68,7 +84,11 @@ fn isolated_worktree_simulation_recovers_broken_upgrade_via_codemod_without_muta
     let root = dir.path();
 
     fs::write(root.join("requirements.txt"), "pydantic==1.10.14\n").unwrap();
-    fs::write(root.join("models.py"), "def dump(u):\n    return u.dict()\n").unwrap();
+    fs::write(
+        root.join("models.py"),
+        "def dump(u):\n    return u.dict()\n",
+    )
+    .unwrap();
     fs::write(
         root.join("check.py"),
         "import pathlib, sys\nreq = pathlib.Path('requirements.txt').read_text()\nsrc = pathlib.Path('models.py').read_text()\nlegacy_api = '.' + 'dict('\nif 'pydantic==2.' in req and legacy_api in src:\n    sys.exit(1)\n",
@@ -82,7 +102,11 @@ fn isolated_worktree_simulation_recovers_broken_upgrade_via_codemod_without_muta
         vec!["add", "."],
         vec!["commit", "-q", "-m", "init"],
     ] {
-        let out = Command::new("git").args(&args).current_dir(root).output().unwrap();
+        let out = Command::new("git")
+            .args(&args)
+            .current_dir(root)
+            .output()
+            .unwrap();
         assert!(out.status.success());
     }
 
@@ -109,5 +133,9 @@ fn isolated_worktree_simulation_recovers_broken_upgrade_via_codemod_without_muta
         fs::read_to_string(root.join("requirements.txt")).unwrap(),
         "pydantic==1.10.14\n"
     );
-    assert!(fs::read_to_string(root.join("models.py")).unwrap().contains(".dict()"));
+    assert!(
+        fs::read_to_string(root.join("models.py"))
+            .unwrap()
+            .contains(".dict()")
+    );
 }
