@@ -1,0 +1,24 @@
+[package]
+name = "dep-sim"
+version = "0.1.0"
+edition = "2024"
+description = "End-of-life (EOL) & dependency upgrade simulator with isolated git worktree sandboxing and deterministic codemods"
+license = "Apache-2.0"
+repository = "https://github.com/example/dep-sim"
+keywords = ["dependencies", "eol", "security", "codemod", "upgrade"]
+categories = ["command-line-utilities", "development-tools"]
+
+[dependencies]
+anyhow = "1.0"
+clap = { version = "4.6", features = ["derive"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[dev-dependencies]
+tempfile = "3.27"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+opt-level = 3
