@@ -1,10 +1,10 @@
 use anyhow::{Context, Result};
 use clap::{Parser, Subcommand, ValueEnum};
-use dep_sim::advisories::{RiskLevel, load_advisories, match_advisories};
-use dep_sim::codemods::{apply_codemods, available_rules};
-use dep_sim::parsers::scan_repo_dependencies;
-use dep_sim::report::{format_pr_markdown, format_scan_table};
-use dep_sim::sandbox::simulate_upgrades;
+use eol_sim::advisories::{RiskLevel, load_advisories, match_advisories};
+use eol_sim::codemods::{apply_codemods, available_rules};
+use eol_sim::parsers::scan_repo_dependencies;
+use eol_sim::report::{format_pr_markdown, format_scan_table};
+use eol_sim::sandbox::simulate_upgrades;
 use std::fs;
 use std::path::PathBuf;
 use std::process::{Command, ExitCode};
@@ -12,7 +12,7 @@ use std::time::Instant;
 
 #[derive(Parser)]
 #[command(
-    name = "dep-sim",
+    name = "eol-sim",
     version,
     about = "End-of-Life (EOL) & dependency upgrade simulator with isolated git worktree sandboxing and deterministic codemods"
 )]
@@ -206,9 +206,9 @@ fn run() -> Result<ExitCode> {
 }
 
 fn run_demo() -> Result<()> {
-    println!("=== dep-sim Isolated EOL Upgrade Simulator Demo ===\n");
+    println!("=== eol-sim Isolated EOL Upgrade Simulator Demo ===\n");
 
-    let base = std::env::temp_dir().join(format!("dep-sim-demo-{}", std::process::id()));
+    let base = std::env::temp_dir().join(format!("eol-sim-demo-{}", std::process::id()));
     let _ = fs::remove_dir_all(&base);
     fs::create_dir_all(&base)?;
 
@@ -230,7 +230,7 @@ fn run_demo() -> Result<()> {
     for args in [
         vec!["init", "-q"],
         vec!["config", "user.email", "demo@example.com"],
-        vec!["config", "user.name", "dep-sim Demo"],
+        vec!["config", "user.name", "eol-sim Demo"],
         vec!["add", "."],
         vec!["commit", "-q", "-m", "Initial legacy service"],
     ] {
@@ -259,7 +259,7 @@ fn run_demo() -> Result<()> {
 }
 
 fn run_bench(iterations: usize) -> Result<()> {
-    let dir = std::env::temp_dir().join(format!("dep-sim-bench-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("eol-sim-bench-{}", std::process::id()));
     let _ = fs::remove_dir_all(&dir);
     fs::create_dir_all(&dir)?;
     fs::write(
@@ -287,7 +287,7 @@ fn run_bench(iterations: usize) -> Result<()> {
         samples_ns[idx] as f64 / 1000.0
     };
 
-    println!("=== dep-sim Benchmark ({iterations} full multi-ecosystem scans) ===");
+    println!("=== eol-sim Benchmark ({iterations} full multi-ecosystem scans) ===");
     println!(
         "Multi-Lockfile EOL + CVE Scan | p50: {:6.2} µs | p95: {:6.2} µs | p99: {:6.2} µs",
         pct(0.50),

@@ -2,7 +2,7 @@
 
 ## Design Goals
 
-1. **Zero target-repo runtime collision:** Legacy codebases frequently pin old Node.js, Python, or JVM versions. Shipping as a single static Rust binary guarantees `dep-sim` works cleanly on any machine or CI runner.
+1. **Zero target-repo runtime collision:** Legacy codebases frequently pin old Node.js, Python, or JVM versions. Shipping as a single static Rust binary guarantees `eol-sim` works cleanly on any machine or CI runner.
 2. **Safe experimentation:** Simulations always run inside a detached temporary `git worktree` and clean up automatically—even if tests fail.
 3. **Deterministic & offline-first:** Built-in advisory matching and codemods run in microseconds with zero cloud dependencies.
 

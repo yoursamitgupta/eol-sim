@@ -1,12 +1,12 @@
-# Contributing to `dep-sim`
+# Contributing to `eol-sim`
 
 Contributions of new lockfile parsers, EOL/CVE advisory rules, and deterministic codemod packs are very welcome!
 
 ## Development Setup
 
 ```bash
-git clone https://github.com/example/dep-sim.git
-cd dep-sim
+git clone https://github.com/example/eol-sim.git
+cd eol-sim
 cargo test
 cargo clippy --all-targets
 ```

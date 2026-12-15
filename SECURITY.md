@@ -2,7 +2,7 @@
 
 ## Zero-Egress & Sandbox Isolation Guarantee
 
-`dep-sim` is built for regulated and air-gapped enterprise environments:
+`eol-sim` is built for regulated and air-gapped enterprise environments:
 - **Zero network egress:** Lockfiles, source code, and test outputs never leave your machine or CI runner. Custom internal OSV/CVE feeds can be supplied locally via `--advisories`.
 - **Non-destructive isolation:** Upgrade simulations execute inside detached temporary `git worktree` directories that are automatically removed after diff capture; your working branch is never mutated.
 - **No shell injection:** All subprocess invocations (`git`, user-supplied test commands) are executed directly via argument lists (`std::process::Command`), never via `sh -c`.

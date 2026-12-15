@@ -57,7 +57,7 @@ pub fn simulate_upgrades(
     }
 
     // Create a unique temporary directory for the isolated worktree
-    let temp_dir = create_unique_temp_dir("dep-sim-wt")?;
+    let temp_dir = create_unique_temp_dir("eol-sim-wt")?;
     let add_out = Command::new("git")
         .args(["worktree", "add", "--detach"])
         .arg(&temp_dir)

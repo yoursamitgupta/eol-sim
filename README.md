@@ -1,4 +1,4 @@
-# dep-sim
+# eol-sim
 
 **End-of-Life (EOL) & dependency upgrade simulator with isolated `git worktree` sandboxing and deterministic codemods — in an 896 KB Rust binary.**
 
@@ -10,7 +10,7 @@
 
 Nearly half of engineering teams burn 50%+ of their cycles keeping legacy Node, Python, and Java services alive for DORA / SOC2 compliance audits. You know the drill: an automated bot opens 14 version-bump PRs on Friday afternoon, 9 of them break the build on major API changes (Pydantic v1 → v2, Express 4 → 5, Spring Boot 2 → 3 `javax` → `jakarta`), and everyone quietly ignores the PR tab until audit week.
 
-**`dep-sim`** flips the script:
+**`eol-sim`** flips the script:
 1. **Scans lockfiles & runtime pins offline** (`package.json`, `package-lock.json`, `requirements.txt`, `pyproject.toml`, `pom.xml`, `Cargo.lock`, `.nvmrc`, `.python-version`, `Dockerfile`) against a curated EOL + CVE database (plus your own custom JSON feed).
 2. **Simulates upgrades in a disposable `git worktree`** — never touching your active working tree or colliding with the repo's legacy Node/Python/Java toolchain.
 3. **Recovers broken upgrades automatically** by applying deterministic breaking-change codemods and re-running your existing test suite until GREEN, outputting a **verified minimal `.patch` + Markdown PR report**.
@@ -19,9 +19,9 @@ Nearly half of engineering teams burn 50%+ of their cycles keeping legacy Node, 
 
 ## Real Measured Benchmarks
 
-Measured on Apple Silicon (`cargo build --release`, LTO + strip, 5,000 iterations via `dep-sim bench` and live `dep-sim demo`):
+Measured on Apple Silicon (`cargo build --release`, LTO + strip, 5,000 iterations via `eol-sim bench` and live `eol-sim demo`):
 
-| Metric | Typical Manual / Bot Workflow | **`dep-sim` (Rust)** |
+| Metric | Typical Manual / Bot Workflow | **`eol-sim` (Rust)** |
 | :--- | :--- | :--- |
 | **Multi-Lockfile EOL + CVE Scan (p50 / p99)** | 500 ms – 4 s (Node/Python scanners) | **46.75 µs / 57.00 µs** |
 | **Full Worktree Upgrade + Codemod + Test Loop** | 20–90 min manual debugging | **62 ms** (demo repo) |
@@ -38,13 +38,13 @@ Measured on Apple Silicon (`cargo build --release`, LTO + strip, 5,000 iteration
 cargo build --release
 
 # 1. Watch a live end-to-end EOL upgrade + breaking test + auto-codemod recovery
-./target/release/dep-sim demo
+./target/release/eol-sim demo
 
 # 2. Scan any repository for EOL runtimes & CVEs (CI/CD DORA gate)
-./target/release/dep-sim scan ./my-legacy-service --fail-on eol
+./target/release/eol-sim scan ./my-legacy-service --fail-on eol
 
 # 3. Simulate upgrades inside an isolated git worktree and export a verified patch
-./target/release/dep-sim simulate ./my-legacy-service \
+./target/release/eol-sim simulate ./my-legacy-service \
   --apply-codemods \
   --output-patch verified-upgrade.patch \
   -- pytest
@@ -59,7 +59,7 @@ cargo build --release
          │  read-only scan (~47 µs p50)
          ▼
   ┌──────────────────────────────────────────────────────────┐
-  │  dep-sim (Rust Single Binary, 896 KB)                    │
+  │  eol-sim (Rust Single Binary, 896 KB)                    │
   │  1. Multi-Ecosystem Lockfile & Runtime Parser            │
   │  2. Offline EOL + CVE Advisory Matcher (+ custom JSON)   │
   │  3. Detached `git worktree` Sandbox                      │

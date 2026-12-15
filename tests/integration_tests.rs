@@ -1,8 +1,8 @@
-use dep_sim::advisories::{RiskLevel, load_advisories, match_advisories};
-use dep_sim::codemods::apply_codemods;
-use dep_sim::parsers::scan_repo_dependencies;
-use dep_sim::sandbox::simulate_upgrades;
-use dep_sim::semver::{BumpKind, SemVer};
+use eol_sim::advisories::{RiskLevel, load_advisories, match_advisories};
+use eol_sim::codemods::apply_codemods;
+use eol_sim::parsers::scan_repo_dependencies;
+use eol_sim::sandbox::simulate_upgrades;
+use eol_sim::semver::{BumpKind, SemVer};
 use std::fs;
 use std::process::Command;
 use tempfile::tempdir;

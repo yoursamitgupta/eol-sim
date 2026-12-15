@@ -1,10 +1,10 @@
 [package]
-name = "dep-sim"
+name = "eol-sim"
 version = "0.1.0"
 edition = "2024"
 description = "End-of-life (EOL) & dependency upgrade simulator with isolated git worktree sandboxing and deterministic codemods"
 license = "Apache-2.0"
-repository = "https://github.com/example/dep-sim"
+repository = "https://github.com/example/eol-sim"
 keywords = ["dependencies", "eol", "security", "codemod", "upgrade"]
 categories = ["command-line-utilities", "development-tools"]
 

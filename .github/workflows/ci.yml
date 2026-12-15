@@ -17,5 +17,5 @@ jobs:
       - run: cargo clippy --all-targets -- -D warnings
       - run: cargo test --all-targets
       - run: cargo build --release
-      - run: ./target/release/dep-sim demo
-      - run: ./target/release/dep-sim bench --iterations 1000
+      - run: ./target/release/eol-sim demo
+      - run: ./target/release/eol-sim bench --iterations 1000
